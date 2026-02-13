@@ -1,0 +1,626 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2487.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!doctype html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="utf-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width,initial-scale=1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Mini Text Adventure&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; background: #0b1020; color: #e8ecff; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.wrap { max-width: 860px; margin: 0 auto; padding: 24px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10); border-radius: 14px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>h1 { margin: 0 0 8px; font-size: 22px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.meta { display:flex; gap:12px; flex-wrap:wrap; opacity: 0.9; font-size: 13px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.pill { padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.10); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#story { white-space: pre-wrap; line-height: 1.5; font-size: 16px; margin: 14px 0; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.choices { display:flex; flex-direction:column; gap:10px; margin-top: 12px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align:left;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(255,255,255,0.16);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(255,255,255,0.08);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #e8ecff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: transform .05s ease, background .15s ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button:hover { background: rgba(255,255,255,0.12); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button:active { transform: translateY(1px); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.row { display:flex; gap:10px; margin-top: 12px; flex-wrap: wrap; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.small { font-size: 12px; opacity: 0.85; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>a { color: #b8c7ff; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1&gt;Mini Text Adventure: Spider Island Library Heist&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="meta"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="pill"&gt;Health: &lt;span id="health"&gt;3&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="pill"&gt;Inventory: &lt;span id="inv"&gt;—&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="pill"&gt;Location: &lt;span id="loc"&gt;Start&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="story"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="choices" id="choices"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="restartBtn" style="max-width:220px;"&gt;Restart&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="saveBtn" style="max-width:220px;"&gt;Save&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="loadBtn" style="max-width:220px;"&gt;Load&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="small" style="margin-top:10px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Tip: Host this on GitHub Pages / Netlify / Vercel as a static site.</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// --- State ---</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const state = {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>node: "start",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>health: 3,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>inv: new Set(),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flags: {},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// --- Content graph ---</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const nodes = {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>start: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Beach",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`You wash up on Spider Island. In the distance: the LIBRARY (glowing), a JUNGLE path, and a small DOCK.</p>
+<p class="p2"><br></p>
+<p class="p1">Rumor: Rhino and Green Goblin are trying to steal ALL the books.</p>
+<p class="p1">What do you do?`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Go to the Library", to: "libraryDoor" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Take the Jungle path", to: "jungle" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Check the Dock", to: "dock" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>dock: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Dock",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`At the dock, you find a wobbly boat and a note: "Goblin Lighthouse welcomes... borrowers."</p>
+<p class="p2"><br></p>
+<p class="p1">A coil of rope sits nearby.`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Take the rope", effect: s =&gt; s.inv.add("rope"), to: "dock2", once: true, id: "takeRope" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Row toward Goblin Island (Lighthouse)", to: "lighthouse" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Return to the Beach", to: "start" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>dock2: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Dock",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`You pocket the rope. The boat looks barely seaworthy, but it might get you to Goblin Island.`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Row toward Goblin Island (Lighthouse)", to: "lighthouse" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Return to the Beach", to: "start" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>jungle: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Jungle",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`The jungle is dense. You hear a thump-thump (Rhino?) and see shiny WEBBING strung between trees.</p>
+<p class="p2"><br></p>
+<p class="p1">Something glitters in the mud.`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Grab the glittering thing", effect: s =&gt; s.inv.add("keycard"), to: "jungle2", once: true, id: "grabKeycard" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Follow the webbing trail", to: "webTrail" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Back to the Beach", to: "start" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>jungle2: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Jungle",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`It’s a KEYCARD labeled: "Library – Staff Only." Nice.</p>
+<p class="p1">The thump-thump is getting closer.`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Sprint along the webbing trail", to: "webTrail", effect: s =&gt; {/* no-op */} },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Hide behind a tree (risky)", to: "hide" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Back to the Beach", to: "start" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>hide: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Jungle",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`You hide… but Rhino sniffs you out (somehow).</p>
+<p class="p1">He charges. You dodge, but lose 1 health.`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>effect: s =&gt; { s.health = Math.max(0, s.health - 1); },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Run to the webbing trail", to: "webTrail" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Limp back to the Beach", to: "start" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>webTrail: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Web Trail",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`The webbing leads to a high ledge overlooking the LIBRARY.</p>
+<p class="p1">You can drop down behind it… or scout from above.`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Drop down behind the Library", to: "behindLibrary" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Scout from above", to: "scout" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>scout: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Overlook",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`From above, you spot TWO villains:</p>
+<p class="p1">- Rhino carrying an empty cart.</p>
+<p class="p1">- Green Goblin juggling overdue notices like flaming batons.</p>
+<p class="p2"><br></p>
+<p class="p1">A side door to the Library is guarded by a keypad.`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Try the side door keypad", to: "sideDoor" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Drop down behind the Library", to: "behindLibrary" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>behindLibrary: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Behind Library",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`Behind the Library, there’s a narrow window and a side door with a keypad.</p>
+<p class="p2"><br></p>
+<p class="p1">You hear frantic librarians whisper: "Not the rare comics section…!"`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Climb through the window", to: "window" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Approach the keypad door", to: "sideDoor" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Walk to the front entrance", to: "libraryDoor" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>libraryDoor: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Library Entrance",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`The Library doors are huge and squeaky.</p>
+<p class="p1">A sign reads: "Quiet, unless saving civilization."</p>
+<p class="p2"><br></p>
+<p class="p1">Inside, you hear cackling (definitely Goblin).`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Enter boldly", to: "mainHall" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Circle around back", to: "behindLibrary" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>sideDoor: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Library Side Door",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`Keypad blinks: ACCESS REQUIRED.</p>
+<p class="p1">Do you have a keycard?`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Use keycard", cond: s =&gt; s.inv.has("keycard"), to: "staffHall" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Try to hack it (ouch)", cond: s =&gt; !s.inv.has("keycard"), to: "zap" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Back", to: "behindLibrary" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>zap: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Library Side Door",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`You poke the keypad. It pokes back. ZAP.</p>
+<p class="p1">Lose 1 health. The door stays locked.`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>effect: s =&gt; { s.health = Math.max(0, s.health - 1); },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Back", to: "behindLibrary" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Go find another way (jungle)", to: "jungle" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>window: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Library Window",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`The window is narrow.</p>
+<p class="p1">If you have rope, you can rappel safely. Otherwise… it’s a clumsy drop.`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Rappel with rope", cond: s =&gt; s.inv.has("rope"), to: "staffHall" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Drop in anyway (lose 1 health)", cond: s =&gt; !s.inv.has("rope"), to: "drop" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Back", to: "behindLibrary" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>drop: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Library Window",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`You drop in with the grace of a falling refrigerator.</p>
+<p class="p1">Lose 1 health. A librarian gasps but gives you a thumbs-up anyway.`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>effect: s =&gt; { s.health = Math.max(0, s.health - 1); },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Sneak into the staff hallway", to: "staffHall" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>staffHall: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Staff Hallway",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`You’re inside. Shelves of labeled boxes: "Bookmarks", "Shhh Supplies", "Emergency Snacks".</p>
+<p class="p2"><br></p>
+<p class="p1">Ahead: Main Hall noise. Also: a door marked "RARE BOOK VAULT".`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Grab emergency snacks (+1 health, once)", to: "staffHall", once: true, id: "snacks",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>effect: s =&gt; { s.health = Math.min(5, s.health + 1); s.inv.add("snacks"); } },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Go to Main Hall", to: "mainHall" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Enter the Rare Book Vault", to: "vault" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>vault: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Rare Book Vault",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`Inside the vault: priceless tomes… and a single BUTTON labeled:</p>
+<p class="p1">"ANTI-GOBLIN CONFETTI CANNON (do not press)".`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Press the button", to: "confetti" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Back to staff hallway", to: "staffHall" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>confetti: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Rare Book Vault",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`WHOOOOSH! Confetti blasts through vents across the Library.</p>
+<p class="p1">Green Goblin shrieks: "MY DRAMATIC ENTRANCE RUINED!"</p>
+<p class="p2"><br></p>
+<p class="p1">Rhino slips on confetti and drops the cart.`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Charge into Main Hall while they’re distracted", to: "mainHall2",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>effect: s =&gt; { s.flags.confetti = true; } },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>mainHall: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Main Hall",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`Main Hall chaos: Rhino is loading books into a cart. Green Goblin is stamping due dates on EVERYTHING — including a fern.</p>
+<p class="p2"><br></p>
+<p class="p1">You have a split second.`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Talk them down (bold)", to: "talk" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Sneak to the cart and cut the strap", to: "sneakCart" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Retreat to staff hallway", to: "staffHall" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>mainHall2: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Main Hall",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`Confetti is everywhere. Rhino is confused. Goblin is furious.</p>
+<p class="p1">This is your chance.`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Sneak to the cart and cut the strap", to: "sneakCart" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Talk them down (while they’re sparkly)", to: "talk" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>sneakCart: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Main Hall",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`You slip toward the cart. If you have rope, you can lasso the cart quietly.</p>
+<p class="p1">Otherwise, you’ll have to yank the strap by hand.`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Lasso cart with rope", cond: s =&gt; s.inv.has("rope"), to: "cartWin" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Yank strap by hand (50/50)", cond: s =&gt; !s.inv.has("rope"), to: "cartCoinflip" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Abort and hide", to: "hideHall" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>cartCoinflip: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Main Hall",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`You grab the strap...`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>effect: s =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// deterministic-ish pseudo-random: based on inventory size + health</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const n = (s.inv.size + s.health) % 2;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>s.flags.coinflipWin = (n === 0);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!s.flags.coinflipWin) s.health = Math.max(0, s.health - 1);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "See what happens", to: "cartCoinflip2" }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>cartCoinflip2: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Main Hall",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>textFunc: s =&gt; s.flags.coinflipWin</p>
+<p class="p1"><span class="Apple-converted-space">        </span>? `Success! The strap snaps. Books spill safely into a neat pile (somehow).`</p>
+<p class="p1"><span class="Apple-converted-space">        </span>: `Ouch. Rhino notices. You lose 1 health and stumble back.`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Finish the job and secure the books", cond: s =&gt; s.flags.coinflipWin, to: "cartWin" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Try to negotiate", cond: s =&gt; !s.flags.coinflipWin, to: "talk" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Run to the dock!", cond: s =&gt; !s.flags.coinflipWin, to: "dock" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>hideHall: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Main Hall",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`You hide behind a giant dictionary. It defines you as: "brave-ish."</p>
+<p class="p2"><br></p>
+<p class="p1">Goblin is scanning for you.`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Pop out and talk", to: "talk" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Sneak to staff hallway", to: "staffHall" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>talk: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Main Hall",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>textFunc: s =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const bonus = (s.flags.confetti ? " (They are also covered in confetti.)" : "");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return `You say: "Stealing books is cringe. Return them and I’ll help you get library cards."</p>
+<p class="p1">Green Goblin pauses. Rhino looks genuinely hurt.${bonus}</p>
+<p class="p2"><br></p>
+<p class="p1">Goblin offers a deal: "Beat me in a riddle OR we take the books to Goblin Lighthouse."`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Accept the riddle challenge", to: "riddle" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Refuse and chase them to the Lighthouse", to: "lighthouse" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Use snacks to bribe Rhino (if you took them)", cond: s =&gt; s.inv.has("snacks"), to: "rhinoFriend" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>rhinoFriend: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Main Hall",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`You offer Rhino emergency snacks. He cries one single tear.</p>
+<p class="p1">He says, "I just wanted to be in a book club." He returns the books.`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Confront Green Goblin", to: "goblinSolo" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Declare victory and reshelve everything", to: "goodEnd" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>goblinSolo: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Main Hall",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`Green Goblin hisses: "Fine! Lighthouse it is!"</p>
+<p class="p1">He flees toward the dock with a single super-rare comic.`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Pursue to the dock", to: "dock" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Let him go (save the rest)", to: "goodEnd" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>riddle: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Main Hall",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`Goblin asks:</p>
+<p class="p1">"I have pages but I'm not a tree.</p>
+<p class="p1">I tell stories but cannot see.</p>
+<p class="p1">What am I?"`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Answer: 'A book'", to: "riddleWin" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Answer: 'A librarian'", to: "riddleLose" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Answer: 'A website'", to: "riddleLose" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>riddleWin: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Main Hall",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`Correct. Goblin groans: "FOILED BY LITERACY!"</p>
+<p class="p1">He drops the books and flees.`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Reshelve and celebrate", to: "goodEnd" }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>riddleLose: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Main Hall",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`Goblin cackles. "WRONG!"</p>
+<p class="p1">Rhino pushes the cart toward the dock. You lose 1 health trying to stop it.`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>effect: s =&gt; { s.health = Math.max(0, s.health - 1); },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Chase them to the dock", to: "dock" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Collapse dramatically", to: "badEnd", cond: s =&gt; s.health &lt;= 0 },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>lighthouse: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Goblin Lighthouse",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`You arrive at Goblin Island. The Goblin Lighthouse looms, shining a green beam across the sea.</p>
+<p class="p2"><br></p>
+<p class="p1">Inside, you hear: "WELCOME TO THE OVERDUE DUNGEON."`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Sneak in quietly", to: "lighthouseSneak" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Kick the door open (loud)", to: "lighthouseLoud" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Return to Spider Island", to: "start" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>lighthouseSneak: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Goblin Lighthouse",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`You sneak in and find the stolen books stacked under the lighthouse lens.</p>
+<p class="p1">There’s a crank labeled: "REVERSE BEAM (returns items)".`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Crank it!", to: "goodEnd" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Set a trap with rope (if you have it)", cond: s =&gt; s.inv.has("rope"), to: "trapEnd" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>lighthouseLoud: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Goblin Lighthouse",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`You kick the door. It kicks back (splinters).</p>
+<p class="p1">Lose 1 health. Goblin laughs from the stairs.`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>effect: s =&gt; { s.health = Math.max(0, s.health - 1); },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Charge upstairs", to: "badEnd", cond: s =&gt; s.health &lt;= 0 },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Try sneaking now", to: "lighthouseSneak" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>trapEnd: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Goblin Lighthouse",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`You rig a rope trap. Goblin trips, gets gently cocooned like a burrito.</p>
+<p class="p1">You return all books and enroll Rhino in book club.`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Play again", to: "start", reset: true },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>cartWin: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Main Hall",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`You secure the books! The librarians cheer quietly (it’s a library).</p>
+<p class="p1">Rhino and Goblin retreat, defeated.`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Take a victory lap (silently)", to: "goodEnd" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>goodEnd: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Library",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`✅ GOOD ENDING: The books are saved!</p>
+<p class="p1">The Library awards you the Golden Bookmark of Heroism.</p>
+<p class="p2"><br></p>
+<p class="p1">Thanks for playing.`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Restart", to: "start", reset: true },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>badEnd: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loc: "Somewhere Unfortunate",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text:</p>
+<p class="p1">`💀 BAD ENDING: You ran out of health.</p>
+<p class="p1">Rhino and Goblin escape with a cart of books… for now.</p>
+<p class="p2"><br></p>
+<p class="p1">Restart and try a different route!`,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>choices: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ label: "Restart", to: "start", reset: true },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// --- UI ---</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const $story = document.getElementById("story");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const $choices = document.getElementById("choices");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const $health = document.getElementById("health");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const $inv = document.getElementById("inv");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const $loc = document.getElementById("loc");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function render() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// If dead, force badEnd unless already there</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (state.health &lt;= 0 &amp;&amp; state.node !== "badEnd") state.node = "badEnd";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const node = nodes[state.node];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!node) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>$story.textContent = "Missing node: " + state.node;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>$choices.innerHTML = "";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Apply node effect (one-time per entry)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (node.effect &amp;&amp; !state.flags["__entered_" + state.node]) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>node.effect(state);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>state.flags["__entered_" + state.node] = true;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const text = node.textFunc ? node.textFunc(state) : node.text;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$story.textContent = text;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>$health.textContent = String(state.health);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$inv.textContent = state.inv.size ? Array.from(state.inv).join(", ") : "—";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>$loc.textContent = node.loc || "—";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>$choices.innerHTML = "";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>(node.choices || []).forEach((c) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// condition</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (c.cond &amp;&amp; !c.cond(state)) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// once-only choices</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (c.once &amp;&amp; state.flags["__choice_" + (c.id || c.label)]) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const btn = document.createElement("button");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.textContent = c.label;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.onclick = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (c.reset) resetState();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (c.effect) c.effect(state);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (c.once) state.flags["__choice_" + (c.id || c.label)] = true;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Clear per-node entry flag for the next node so its effect can run</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (c.to &amp;&amp; c.to !== state.node) state.flags["__entered_" + c.to] = false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>state.node = c.to || state.node;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>$choices.appendChild(btn);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function resetState() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>state.node = "start";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>state.health = 3;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>state.inv = new Set();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>state.flags = {};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Save/Load</p>
+<p class="p1"><span class="Apple-converted-space">  </span>function save() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const payload = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>node: state.node,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>health: state.health,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>inv: Array.from(state.inv),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flags: state.flags,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>v: 1,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>localStorage.setItem("mini_text_adventure_save", JSON.stringify(payload));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>alert("Saved!");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function load() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const raw = localStorage.getItem("mini_text_adventure_save");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!raw) return alert("No save found.");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const payload = JSON.parse(raw);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.node = payload.node || "start";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.health = Number.isFinite(payload.health) ? payload.health : 3;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.inv = new Set(Array.isArray(payload.inv) ? payload.inv : []);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.flags = payload.flags &amp;&amp; typeof payload.flags === "object" ? payload.flags : {};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>alert("Loaded!");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} catch {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>alert("Save data corrupted.");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("restartBtn").onclick = () =&gt; { resetState(); render(); };</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("saveBtn").onclick = save;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("loadBtn").onclick = load;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>render();</p>
+<p class="p1">})();</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
